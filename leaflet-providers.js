@@ -1015,9 +1015,6 @@
 				USTopo: {},
 				USImagery: {
 					url: 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}'
-				},
-				USImageryTopo: {
-					url: 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}'
 				}
 			}
 		},
