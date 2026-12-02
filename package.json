@@ -10,6 +10,7 @@
     "scripts": {
         "test": "npm run lint",
         "testsuite": "node tests/run.js",
+        "check-tiles": "node tests/check-tiles.js",
         "lint": "eslint leaflet-providers.js index.html preview/*.js preview/*.html tests/*",
         "lint:fix": "eslint --fix leaflet-providers.js index.html preview/*.js preview/*.html tests/*",
         "min": "uglifyjs leaflet-providers.js -mc -o leaflet-providers.min.js",

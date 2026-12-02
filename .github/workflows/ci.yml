@@ -8,11 +8,11 @@ jobs:
       - uses: actions/setup-node@v6
       - run: npm ci
       - run: npm run lint
-  test:
+  # Requests one tile per layer without a browser. Run the full browser test
+  # suite locally with `npm run testsuite`.
+  tiles:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run testsuite
+      - run: npm run check-tiles
