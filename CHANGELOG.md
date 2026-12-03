@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix OneMapSG layers with new endpoint [#717](https://github.com/leaflet-extras/leaflet-providers/pull/717)
 - [Breaking] Remove retired HikeBike layers [#718](https://github.com/leaflet-extras/leaflet-providers/pull/718)
 - [Breaking] Remove retired USGS.USImageryTopo layer [#716](https://github.com/leaflet-extras/leaflet-providers/pull/716)
 - Add Esri.WorldDarkGrayCanvas layer [#713](https://github.com/leaflet-extras/leaflet-providers/pull/713)
