@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix OpenAIP layers with new endpoint (now requiring an API key) [#719](https://github.com/leaflet-extras/leaflet-providers/pull/719)
 - Fix OneMapSG layers with new endpoint [#717](https://github.com/leaflet-extras/leaflet-providers/pull/717)
 - [Breaking] Remove retired HikeBike layers [#718](https://github.com/leaflet-extras/leaflet-providers/pull/718)
 - [Breaking] Remove retired USGS.USImageryTopo layer [#716](https://github.com/leaflet-extras/leaflet-providers/pull/716)
