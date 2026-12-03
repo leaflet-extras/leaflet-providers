@@ -63,7 +63,6 @@
 			'Stadia.StamenToner(Lines|Labels)',
 			'Stadia.StamenTerrain(Lines|Labels)',
 			'^JusticeMap',
-			'OpenAIP',
 			'OpenRailwayMap',
 			'SafeCast',
 			'WaymarkedTrails.(hiking|cycling|mtb|slopes|riding|skating)'
@@ -78,7 +77,7 @@
 			return true;
 		}
 		// reduce the number of layers previewed for some providers
-		if (providerName.startsWith('HERE') || providerName.startsWith('OpenWeatherMap') || providerName.startsWith('MapBox') || providerName.startsWith('MapTiler')) {
+		if (providerName.startsWith('HERE') || providerName.startsWith('OpenWeatherMap') || providerName.startsWith('MapBox') || providerName.startsWith('MapTiler') || providerName === 'OpenAIP') {
 			var whitelist = [
 				// API threshold almost reached, disabling for now.
 				// 'HERE.normalDay',
