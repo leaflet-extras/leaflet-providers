@@ -1017,15 +1017,14 @@
 			}
 		},
 		OpenAIP: {
-			url: 'https://{s}.tile.maps.openaip.net/geowebcache/service/tms/1.0.0/openaip_basemap@EPSG%3A900913@png/{z}/{x}/{y}.{ext}',
+			url: 'https://api.tiles.openaip.net/api/data/openaip/{z}/{x}/{y}.{ext}?apiKey={apiKey}',
 			options: {
 				attribution: '<a href="https://www.openaip.net/">openAIP Data</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-NC-SA</a>)',
 				ext: 'png',
 				minZoom: 4,
 				maxZoom: 14,
-				tms: true,
 				detectRetina: true,
-				subdomains: '12'
+				apiKey: '<insert your api key here>'
 			}
 		},
 		OpenSnowMap: {

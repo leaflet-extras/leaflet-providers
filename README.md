@@ -109,6 +109,15 @@ L.tileLayer.provider('MapTilesAPI.OSMEnglish', {
 }).addTo(map);
 ```
 
+### OpenAIP
+
+In order to use the OpenAIP layer, you must [register](https://www.openaip.net/). Once registered, create an API key in your user profile, which you have to pass to `L.tileLayer.provider` in the options:
+```JavaScript
+L.tileLayer.provider('OpenAIP', {
+    apiKey: '<insert apiKey here>'
+}).addTo(map);
+```
+
 ### Thunderforest
 
 In order to use Thunderforest maps, you must [register](https://thunderforest.com/pricing/). Once registered, you have an `api_key` which you have to pass to `L.tileLayer.provider` in the options:
