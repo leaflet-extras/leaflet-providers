@@ -8,11 +8,13 @@
         "url": "git://github.com/leaflet-extras/leaflet-providers.git"
     },
     "scripts": {
-        "test": "npm run lint",
+        "test": "npm run lint && npm run check-providers",
         "testsuite": "node tests/run.js",
         "check-tiles": "node tests/check-tiles.js",
-        "lint": "eslint leaflet-providers.js index.html preview/*.js preview/*.html tests/*",
-        "lint:fix": "eslint --fix leaflet-providers.js index.html preview/*.js preview/*.html tests/*",
+        "generate-providers": "node scripts/generate-providers.js",
+        "check-providers": "node scripts/generate-providers.js --check",
+        "lint": "eslint leaflet-providers.js index.html preview/*.js preview/*.html scripts/*.js tests/*",
+        "lint:fix": "eslint --fix leaflet-providers.js index.html preview/*.js preview/*.html scripts/*.js tests/*",
         "min": "uglifyjs leaflet-providers.js -mc -o leaflet-providers.min.js",
         "preversion": "npm run min",
         "postversion": "git push && git push --tags && npm publish"
@@ -23,6 +25,7 @@
     },
     "files": [
         "leaflet-providers.js",
+        "providers.json",
         "README.md",
         "CHANGELOG.md",
         "licence.md"
