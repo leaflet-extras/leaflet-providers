@@ -2,36 +2,12 @@
 // non-zero when a tile does not load. Layers that need an API key or a
 // registered domain are skipped.
 // The browser test suite (tests/run.js) stays available as `npm run testsuite`.
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
+const loadLeafletProviders = require('../scripts/load-leaflet-providers');
 
 const TIMEOUT_MS = 20000;
 const CONCURRENCY = 8;
 
-// Just enough of Leaflet for leaflet-providers.js to resolve a layer's URL
-// and options with its own initialize().
-const L = {
-	Util: { extend: Object.assign },
-	TileLayer: {
-		prototype: {
-			initialize: function(url, options) {
-				this.url = url;
-				this.options = options;
-			}
-		},
-		extend: function(proto) {
-			const Layer = function() {
-				proto.initialize.apply(this, arguments);
-			};
-			Layer.prototype = proto;
-			return Layer;
-		}
-	},
-	tileLayer: {}
-};
-vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'leaflet-providers.js'), 'utf8'), { L: L });
-
+const L = loadLeafletProviders();
 const providers = L.TileLayer.Provider.providers;
 const layerNames = [];
 for (const provider in providers) {

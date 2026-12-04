@@ -34,6 +34,12 @@ L.tileLayer.provider('Stadia.StamenWatercolor').addTo(map);
 
 Leaflet-providers provides tile layers from different providers, including *OpenStreetMap*, *Esri* and *OpenWeatherMap*. The full listing of free to use layers can be [previewed](http://leaflet-extras.github.io/leaflet-providers/preview/index.html). The page will show you the name to use with `leaflet-providers.js` and the code to use it without dependencies.
 
+## Provider data as JSON
+
+[`providers.json`](providers.json) is available in the repository and the npm package. It mirrors the provider definitions in `leaflet-providers.js`, including URL templates, options, and variant overrides. Consumers resolve inherited options and attribution references when they need a complete layer definition.
+
+After editing the provider definitions, run `npm run generate-providers` to update the JSON file.
+
 ## Providers requiring registration
 
 In addition to the providers you are free<b id="what-is-free">1</b> to use, we support some layers which require registration.
