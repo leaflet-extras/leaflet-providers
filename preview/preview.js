@@ -73,7 +73,7 @@
 
 	// Ignore some providers in the preview
 	var isIgnored = function(providerName) {
-		if (providerName === 'ignored') {
+		if (providerName === 'ignored' || providerName.startsWith('NIMBO.Monthly')) {
 			return true;
 		}
 		// reduce the number of layers previewed for some providers
