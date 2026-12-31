@@ -854,6 +854,35 @@
 				}
 			}
 		},
+		NIMBO: {
+			// https://nimbo.earth/earth-online/terms-of-use/
+			// The keyless layer is the June 2023 Sentinel-2 mosaic.
+			url: 'https://prod-data.nimbo.earth/mapcache-free/tms/1.0.0/latest@kermap/{z}/{x}/{y}.png',
+			options: {
+				tms: true,
+				maxZoom: 18,
+				attribution: '<a href="https://nimbo.earth/">NIMBO by KERMAP</a>. Contains modified Copernicus Sentinel data 2023.'
+			},
+			variants: {
+				Free: {},
+				Monthly: {
+					url: 'https://prod-data.nimbo.earth/mapcache/tms/1.0.0/{date}_1@kermap/{z}/{x}/{y}.png?kermap_token={accessToken}',
+					options: {
+						date: '<insert year_month here>',
+						accessToken: '<insert your access token here>',
+						attribution: '<a href="https://nimbo.earth/">NIMBO by KERMAP</a>. Contains modified Copernicus Sentinel data.'
+					}
+				},
+				MonthlyHD: {
+					url: 'https://prod-data.nimbo.earth/mapcache/tms/1.0.0/{date}_5@kermap/{z}/{x}/{y}.png?kermap_token={accessToken}',
+					options: {
+						date: '<insert year_month here>',
+						accessToken: '<insert your access token here>',
+						attribution: '<a href="https://nimbo.earth/">NIMBO by KERMAP</a>. Contains modified Copernicus Sentinel data.'
+					}
+				}
+			}
+		},
 		NLS: {
 			// NLS maps are copyright National library of Scotland.
 			// http://maps.nls.uk/projects/subscription-api

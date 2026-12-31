@@ -109,6 +109,25 @@ L.tileLayer.provider('MapTilesAPI.OSMEnglish', {
 }).addTo(map);
 ```
 
+### NIMBO
+
+`NIMBO.Free` is the June 2023 global Sentinel-2 basemap at 10 m listed in [QuickMapServices](https://qms.nextgis.com/geoservices/9185). It needs no account.
+
+`NIMBO.Monthly` serves global 10 m Sentinel-2 mosaics. `NIMBO.MonthlyHD` serves 2.5 m RGB imagery derived from those mosaics by super-resolution where available. Both require a [NIMBO token](https://docs.nimbo.earth/access/authentication/).
+
+For private use, supply the date as `year_month` without a leading zero on the month. Include the imagery year in the [attribution](https://docs.nimbo.earth/access/credits-and-attribution/).
+
+```JavaScript
+var date = '2025_6';
+L.tileLayer.provider('NIMBO.MonthlyHD', {
+    date: date,
+    accessToken: '<insert your access token here>',
+    attribution: 'NIMBO by KERMAP. Contains modified Copernicus Sentinel data ' + date.split('_')[0] + '.'
+}).addTo(map);
+```
+
+Keep tokens out of public web maps. Use a server-side proxy for authenticated tiles and check the [terms of use](https://nimbo.earth/earth-online/terms-of-use/).
+
 ### OpenAIP
 
 In order to use the OpenAIP layer, you must [register](https://www.openaip.net/). Once registered, create an API key in your user profile, which you have to pass to `L.tileLayer.provider` in the options:
